@@ -1,0 +1,90 @@
+{
+  "name": "insane-slide",
+  "productName": "insane slide",
+  "version": "1.0.0",
+  "description": "주제 한 줄로 AI 여러 명이 함께 발표자료를 만들고, 끝나면 PPT로 받는 앱",
+  "homepage": "https://slide.insane.co.kr",
+  "repository": "github:axwith/insane-slide",
+  "license": "MIT",
+  "author": "insane slide",
+  "private": true,
+  "type": "module",
+  "main": "app/main.mjs",
+  "scripts": {
+    "start": "electron .",
+    "mac": "electron-builder --mac --universal",
+    "win": "electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "insane.slide",
+    "files": [
+      "app/main.mjs",
+      "web/**",
+      "licenses/**",
+      "server.mjs",
+      "ai.mjs",
+      "chatgpt.mjs",
+      "store.mjs",
+      "open.mjs"
+    ],
+    "directories": {
+      "output": "out",
+      "buildResources": "app/build"
+    },
+    "electronLanguages": [
+      "ko",
+      "en"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "artifactName": "${name}-mac.${ext}",
+      "extendInfo": {
+        "NSDownloadsFolderUsageDescription": "만든 발표자료를 다운로드 폴더에 저장합니다."
+      }
+    },
+    "dmg": {
+      "title": "${productName}",
+      "background": "app/build/dmg.png",
+      "contents": [
+        {
+          "x": 140,
+          "y": 178,
+          "type": "file"
+        },
+        {
+          "x": 400,
+          "y": 178,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "${name}-windows.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": "always",
+      "language": "1042",
+      "installerLanguages": [
+        "ko_KR"
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' data: blob:;font-src 'self' data:;frame-src 'self' about:;object-src 'none';base-uri 'none';form-action 'none'">
+<title>insane slide</title>
+<link rel="icon" href="logo-small.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo.svg" alt=""><h1><img src="name.svg" alt="insane slide"></h1></div>
+  <div class="meter"><span id="stat"></span><b id="clock"></b></div>
+  <a id="new" target="_blank" rel="noreferrer" href="https://slide.insane.co.kr/a" hidden>새 버전이 나왔어요</a>
+  <button id="set" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>설정<i hidden></i></button>
+</header>
+<form id="form" autocomplete="off">
+  <input id="topic" maxlength="3000" placeholder="발표 주제나 원고를 입력하세요" aria-label="발표 주제">
+  <label id="web" title="인터넷에서 자료를 찾아 만들어요"><input type="checkbox"><i></i>검색</label>
+  <select id="n" aria-label="슬라이드 수"><option value="6">6장</option><option value="10" selected>10장</option><option value="15">15장</option><option value="20">20장</option></select>
+  <button id="go">만들기</button>
+</form>
+<p id="tip">인터넷 검색이 필요하다면 <b>검색</b>을 체크해주세요</p>
+<div id="now"></div>
+<nav id="ideas"><button type="button">우리 팀 월요일 아침 회의, 없애면 안 될까요?</button><button type="button">엄마, 고양이 키우게 해 주세요</button><button type="button">신입사원 첫날, 이것만 알면 됩니다</button><button type="button">초등학생에게 설명하는 태양계</button></nav>
+<p id="ai" hidden><span>ChatGPT 요금제 사용 중</span><a target="_blank" rel="noreferrer" href="https://chatgpt.com/settings/usage">사용량 관리</a></p>
+<main><div id="grid"></div><div id="over"></div></main>
+<footer id="after"><button id="ppt" class="big">PPT 다운로드</button><button id="play">발표하기</button><button id="pdf">PDF<span> 저장</span></button><button id="file">웹페이지<span> 저장</span></button><button id="again">새로 만들기</button></footer>
+<dialog id="pick">
+  <button type="button" class="x" aria-label="닫기">×</button>
+  <h2 tabindex="-1" autofocus>설정</h2>
+  <h3>AI 연결</h3>
+  <p>쓰고 있는 AI 계정을 연결하면 발표자료를 만들 수 있어요. 사용량은 연결한 계정에서 차감돼요.</p>
+  <p class="msg" role="alert"></p>
+  <ul>
+    <li id="k-mine" hidden><div><b></b><small></small></div><div class="do"></div></li>
+    <li id="k-gpt"><div><b>ChatGPT</b><small></small></div><div class="do"></div></li>
+    <li id="k-codex" hidden><div><b>Codex</b><small></small></div><div class="do"></div></li>
+    <li id="k-claude"><div><b>Claude</b><small></small></div><div class="do"></div></li>
+    <li id="k-key"><div><b>API 키</b><small></small></div><div class="do"></div><form autocomplete="off"><input type="password" placeholder="API 키를 붙여넣으세요" aria-label="API 키" spellcheck="false"><button>등록</button></form></li>
+  </ul>
+  <h3>내 발표자료</h3>
+  <div class="row"><p>만든 발표자료는 이 컴퓨터에 자동으로 저장돼요.</p><button type="button" id="old">폴더 열기</button></div>
+</dialog>
+<dialog id="hi"><img src="chatgpt-logo-white.svg" alt="" width="52" height="52"><h2>ChatGPT 요금제를 사용해요</h2><p>발표자료를 만들 때 ChatGPT 요금제의 사용량을 써요. 사용량은 ChatGPT 설정에서 확인하고 조절할 수 있어요.</p><div class="do"><button type="button" class="big">확인</button><a target="_blank" rel="noreferrer" href="https://chatgpt.com/settings/usage">사용량 관리</a></div></dialog>
+<div id="lab" aria-hidden="true"></div>
+<div id="stage" hidden><div id="screen"></div></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

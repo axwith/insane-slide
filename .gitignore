@@ -1,0 +1,7 @@
+node_modules/
+out/
+runs/
+.node/
+my-ai.mjs
+.DS_Store
+*.log
